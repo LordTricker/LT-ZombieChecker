@@ -1,34 +1,33 @@
-package pl.lordtricker.modid.client.command;
+package pl.lordtricker.ltzcheck.client.command;
 
 import com.mojang.brigadier.CommandDispatcher;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.command.CommandRegistryAccess;
-import pl.lordtricker.modid.client.config.ModSettings;
-import pl.lordtricker.modid.client.util.ColorUtils;
-import pl.lordtricker.modid.client.util.Messages;
+import pl.lordtricker.ltzcheck.client.config.ModSettings;
+import pl.lordtricker.ltzcheck.client.tracking.PlayerTracker;
+import pl.lordtricker.ltzcheck.client.util.ColorUtils;
+import pl.lordtricker.ltzcheck.client.util.Messages;
 
 public class CommandRegistration {
 
     public static void registerCommands() {
-        ClientCommandRegistrationCallback.EVENT.register(CommandRegistration::registerLtbCommand);
+        ClientCommandRegistrationCallback.EVENT.register(CommandRegistration::registerLtzCommand);
     }
 
-    private static void registerLtbCommand(
+    private static void registerLtzCommand(
             CommandDispatcher<FabricClientCommandSource> dispatcher,
             CommandRegistryAccess registryAccess
     ) {
         dispatcher.register(
-                ClientCommandManager.literal("ltb")
-                        // /ltb – wyświetlenie podstawowych informacji
+                ClientCommandManager.literal("ltz")
                         .executes(ctx -> {
-                            String msgKey = "command.info";
+                            String msgKey = "mod.info";
                             String message = Messages.get(msgKey);
                             ctx.getSource().sendFeedback(ColorUtils.translateColorCodes(message));
                             return 1;
                         })
-                        // /ltb pomoc – lista dostępnych komend
                         .then(ClientCommandManager.literal("pomoc")
                                 .executes(ctx -> {
                                     String msgKey = "command.help";
@@ -37,7 +36,6 @@ public class CommandRegistration {
                                     return 1;
                                 })
                         )
-                        // /ltb config save/reload
                         .then(ClientCommandManager.literal("config")
                                 .then(ClientCommandManager.literal("save")
                                         .executes(ctx -> {
@@ -54,6 +52,26 @@ public class CommandRegistration {
                                             String msgKey = "command.config.reload.success";
                                             String msg = Messages.get(msgKey);
                                             ctx.getSource().sendFeedback(ColorUtils.translateColorCodes(msg));
+                                            return 1;
+                                        })
+                                )
+                        )
+                        .then(ClientCommandManager.literal("start")
+                                .executes(ctx -> {
+                                    PlayerTracker.start(ctx.getSource().getClient());
+                                    return 1;
+                                })
+                        )
+                        .then(ClientCommandManager.literal("stop")
+                                .executes(ctx -> {
+                                    PlayerTracker.stop(ctx.getSource().getClient());
+                                    return 1;
+                                })
+                        )
+                        .then(ClientCommandManager.literal("debug")
+                                .then(ClientCommandManager.literal("toggle")
+                                        .executes(ctx -> {
+                                            PlayerTracker.toggleDebug(ctx.getSource().getClient());
                                             return 1;
                                         })
                                 )

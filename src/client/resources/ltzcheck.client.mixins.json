@@ -1,6 +1,6 @@
 {
 	"required": true,
-	"package": "pl.lordtricker.modid.client.mixin",
+	"package": "pl.lordtricker.ltzcheck.client.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
 	],

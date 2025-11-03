@@ -1,4 +1,4 @@
-package pl.lordtricker.modid.client.util;
+package pl.lordtricker.ltzcheck.client.util;
 
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
@@ -18,7 +18,7 @@ public class Messages {
     private static final Map<String, List<String>> messages = new HashMap<>();
 
     static {
-        try (InputStream in = Messages.class.getResourceAsStream("/assets/ltbpvp/messages/messages.json")) {
+        try (InputStream in = Messages.class.getResourceAsStream("/assets/ltzcheck/messages/messages.json")) {
             if (in == null) {
                 System.err.println("messages.json not found in resources!");
             } else {

@@ -1,4 +1,4 @@
-package pl.lordtricker.modid.client.config;
+package pl.lordtricker.ltzcheck.client.config;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -18,12 +18,12 @@ import java.nio.file.Path;
 public class ConfigLoader {
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final String MAIN_CONFIG_FILE_NAME = "modid-config.json";
+    private static final String MAIN_CONFIG_FILE_NAME = "ltzcheck-config.json";
     private static final Path MOD_CONFIG_DIR;
 
     static {
         Path configDir = FabricLoader.getInstance().getConfigDir();
-        MOD_CONFIG_DIR = configDir.resolve("LT-Mods").resolve("LT-ModTemplate");
+        MOD_CONFIG_DIR = configDir.resolve("LT-Mods").resolve("LT-ZombieChecker");
         try {
             if (!Files.exists(MOD_CONFIG_DIR)) {
                 Files.createDirectories(MOD_CONFIG_DIR);
@@ -72,6 +72,17 @@ public class ConfigLoader {
      * bardziej rozbudowaną inicjalizację, jeśli chcesz.)
      */
     private static Config createDefaultConfig() {
-        return new Config();
+        Config cfg = new Config();
+        // Domyślny wzorzec: komunikaty o zabójstwach (PL/EN warianty)
+        // Zabójstwa (PL/EN) + wariant "zabi" (bez ostatniej litery)
+        cfg.chatNamePatterns.add("(?i)(?:\\[✞\\]\\s*)?(?:gracz\\s+)?([A-Za-z0-9_]{3,16})\\s+(?:zabi(?:[łl])?|killed|slain by|zostal zabity przez|został zabity przez)\\s+([A-Za-z0-9_]{3,16})");
+        // Chat typu: Nick » wiadomosc (bez kotwiczenia do początku)
+        cfg.chatNamePatterns.add("([A-Za-z0-9_]{3,16})\\s*»\\s+.+");
+        // Z prefixem w nawiasach kwadratowych: [VIP] Nick » wiadomosc
+        cfg.chatNamePatterns.add("\\[[^\\]]*\\]\\s*([A-Za-z0-9_]{3,16})\\s*»\\s+.+");
+        // Inne popularne formaty: <Nick> wiadomosc lub Nick: wiadomosc
+        cfg.chatNamePatterns.add("<([A-Za-z0-9_]{3,16})>\\s+.+");
+        cfg.chatNamePatterns.add("([A-Za-z0-9_]{3,16})\\s*:\\s+.+");
+        return cfg;
     }
 }

@@ -1,4 +1,4 @@
-package pl.lordtricker.modid.client.util;
+package pl.lordtricker.ltzcheck.client.util;
 
 import net.minecraft.text.MutableText;
 import net.minecraft.text.Style;

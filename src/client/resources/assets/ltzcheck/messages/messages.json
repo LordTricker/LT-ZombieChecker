@@ -1,0 +1,45 @@
+{
+  "mod.info": [
+    " ",
+    "&8[&3L&bT &fZombieChecker&8] &7Mod LT-ZombieChecker by LordTricker",
+    "&8- &fDołącz do discord&8: &3https://dc.ltmods.pl/",
+    "&8- &fMoj GitHub&8: &3https://github.com/LordTricker/LT-ZombieChecker",
+    "&8- &fChcesz wesprzec? &3https://buycoffee.to/lordtricker",
+    " ",
+    " &6| &eConfig został wygenerowany w miejscu:",
+    " &6| &e%appdata%/.minecraft/config/&6lt/ZombieChecker-config.json",
+    " ",
+    "&8[&3L&bT &fZombieChecker&8] &7Komendy pod &f/ltz pomoc",
+    " "
+  ],
+  "command.help": [
+    " ",
+    "&8[&3L&bT &fZombieChecker&8] &7Dostępne komendy:",
+    "&8- &f/ltz  &8- &7Informacje o modzie",
+    "&8- &f/ltz pomoc &8- &7Lista komend",
+    "&8- &f/ltz start &8- &7Ustawienia w gui",
+    "&8- &f/ltz stop &7- zapisz konfigurację",
+    "&8- &f/ltz config reload &7- przeładuj konfigurację",
+    " ",
+    " &6| &eConfig zostal wygenerowany w miejscu:",
+    " &6| &e%appdata%/.minecraft/config/&6ltZombieChecker-config.json",
+    " "
+  ],
+  "command.config.save.success": [
+    " ",
+    "&8[&3L&bT &fZombieChecker&8] &7Konfiguracja zapisana pomyślnie!",
+    " "
+  ],
+  "command.config.reload.success": [
+    " ",
+    "&8[&3L&bT &fZombieChecker&8] &7Konfiguracja przeładowana pomyślnie!",
+    " "
+  ],
+  "player.join": [
+    " ",
+    "&8[&3L&bT &fZombieChecker&8] &fLT-ZombieChecker &7uruchomił się &apoprawnie&7.",
+    "&8- &fDołącz do discord&8: &3https://dc.ltmods.pl/",
+    "&8- &7Komendy pod &f/ltz pomoc",
+    " "
+  ]
+}

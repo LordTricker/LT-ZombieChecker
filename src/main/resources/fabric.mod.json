@@ -1,8 +1,8 @@
 {
 	"schemaVersion": 1,
-	"id": "modid",
+	"id": "ltzcheck",
 	"version": "${version}",
-	"name": "LT-ModTemplate",
+	"name": "LT-ZombieChecker",
 	"description": "Template for creating fabric mods",
 	"authors": [
 		"LordTricker"
@@ -12,27 +12,27 @@
 		"sources": "https://github.com/LordTricker"
 	},
 	"license": "MIT",
-	"icon": "assets/modid/icon.png",
+	"icon": "assets/ltzcheck/icon.png",
 
 	"environment": "*",
 	"entrypoints": {
 		"client": [
-			"pl.lordtricker.modid.client.modidClient"
+			"pl.lordtricker.ltzcheck.client.ltzcheckClient"
 		]
 	},
 	"mixins": [
 		{
-			"config": "modid.client.mixins.json",
+			"config": "ltzcheck.client.mixins.json",
 			"environment": "client"
 		}
 	],
 
-	"depends": {
-		"fabricloader": ">=0.15.11",
-		"minecraft": ">=1.21 <=1.21.1",
-		"java": ">=21",
-		"fabric-api": "*"
-	},
+    "depends": {
+      "fabricloader": ">=0.15.11",
+      "minecraft": ">=1.21.3 <=1.21.4",
+      "java": ">=21",
+      "fabric-api": "*"
+    },
 	"suggests": {
 		"another-mod": "*"
 	}
